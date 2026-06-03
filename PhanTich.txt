@@ -1,0 +1,11 @@
+Phần 1 - Phân tích:
+
+1. Vấn đề:
+    - Lỗi nằm ở logic kiểm tra tokenProvider.validateToken(jwt, null) - thực thi phương thức nhưng đang truyền vào null
+        thay vì đáng lẽ phải truyền vào UserDetails để kiểm tra username
+        dẫn đến điều kiện kiểm tra có thể sẽ không bao giờ đúng
+    --> Chỉnh sửa: trước hết sẽ chỉ cần kiểm tra token hợp lệ (chưa hết hạn) và username k trống
+
+    - Sau khi kiểm tra và lấy ra được UserDetails nhưng chưa tạo Authentication và đưa vào SecurityContextHolder
+    --> Dẫn đến người dùng chưa thực sự được đăng nhập vào hệ thống
+
